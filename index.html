@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Menyingkap Sejarah Baiat Aqabah 1 | SKI Kelas XI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --green-dark: #0f3d2e;
+      --green-mid: #1b5e43;
+      --green-light: #e8f3ee;
+      --cream-bg: #faf6ed;
+      --cream-card: #ffffff;
+      --cream-accent: #f3ead6;
+      --gold-main: #c59b27;
+      --gold-light: #f6e7b8;
+      --text-dark: #1c2421;
+      --text-muted: #52615b;
+      --success: #15803d;
+      --danger: #b91c1c;
+      --radius: 14px;
+      --shadow: 0 10px 25px rgba(15, 61, 46, 0.08);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+      background-color: var(--cream-bg);
+      color: var(--text-dark);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    .container { width: 100%; max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+    .narrow-container { max-width: 820px; }
+    .topbar { background: var(--green-dark); color: #fff; position: sticky; top: 0; z-index: 100; border-bottom: 3px solid var(--gold-main); }
+    .topbar-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 0; }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand-badge { background: var(--gold-main); color: var(--green-dark); font-weight: 700; font-size: 0.78rem; padding: 4px 10px; border-radius: 99px; }
+    .brand-title { font-weight: 700; font-size: 1.05rem; }
+    .nav-steps { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px; }
+    .nav-btn { background: transparent; color: #dcebe5; border: 1px solid transparent; padding: 7px 13px; border-radius: 99px; font-size: 0.86rem; font-weight: 600; cursor: pointer; white-space: nowrap; transition: 0.2s ease; }
+    .nav-btn:hover { background: rgba(255, 255, 255, 0.1); }
+    .nav-btn.active { background: var(--gold-main); color: var(--green-dark); }
+    main { flex: 1; padding: 32px 0 48px; }
+    .page-section { display: none; animation: fadeIn 0.35s ease; }
+    .page-section.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+    .hero-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 32px; align-items: center; }
+    .pill-tag { display: inline-block; background: var(--gold-light); color: var(--green-dark); font-weight: 700; font-size: 0.82rem; padding: 6px 14px; border-radius: 99px; margin-bottom: 14px; }
+    .hero-title { font-size: clamp(1.6rem, 3vw, 2.35rem); line-height: 1.25; color: var(--green-dark); margin-bottom: 14px; }
+    .gold-text { color: #9c7412; }
+    .hero-subtitle { color: var(--text-muted); font-size: 1.02rem; margin-bottom: 20px; }
+    .cp-card { background: var(--cream-card); border-left: 5px solid var(--gold-main); padding: 16px 20px; border-radius: var(--radius); box-shadow: var(--shadow); margin-bottom: 22px; }
+    .cp-header { color: var(--green-dark); margin-bottom: 8px; }
+    .tp-list { padding-left: 20px; font-size: 0.92rem; color: var(--text-muted); }
+    .tp-list li { margin-bottom: 4px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+    .illustration-frame { background: var(--cream-card); padding: 14px; border-radius: 20px; border: 2px solid var(--gold-light); box-shadow: var(--shadow); }
+    .history-svg, .map-svg { width: 100%; height: auto; display: block; }
+    .caption-text { text-align: center; font-size: 0.84rem; color: var(--text-muted); margin-top: 10px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 11px 20px; border-radius: 10px; font-weight: 600; font-size: 0.95rem; cursor: pointer; border: 2px solid transparent; text-decoration: none; transition: transform 0.15s ease, background 0.2s ease; min-height: 44px; }
+    .btn:active { transform: scale(0.98); }
+    .btn-lg { padding: 13px 26px; font-size: 1rem; }
+    .btn-sm { padding: 6px 12px; font-size: 0.84rem; min-height: 36px; }
+    .btn-primary { background: var(--green-dark); color: #fff; }
+    .btn-primary:hover { background: var(--green-mid); }
+    .btn-outline { background: #fff; color: var(--green-dark); border-color: var(--green-dark); }
+    .btn-outline:hover { background: var(--green-light); }
+    .btn-ghost { background: var(--cream-accent); color: var(--text-dark); }
+    .btn-success { background: var(--success); color: #fff; }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .section-header { text-align: center; margin-bottom: 26px; }
+    .step-badge { display: inline-block; background: var(--green-light); color: var(--green-dark); font-weight: 700; font-size: 0.8rem; padding: 4px 12px; border-radius: 99px; margin-bottom: 8px; }
+    .section-header h2 { font-size: 1.75rem; color: var(--green-dark); margin-bottom: 6px; }
+    .card { background: var(--cream-card); border-radius: var(--radius); padding: 24px; box-shadow: var(--shadow); border: 1px solid rgba(197, 155, 39, 0.25); margin-bottom: 20px; }
+    .section-footer { display: flex; justify-content: space-between; margin-top: 24px; gap: 12px; }
+    .question-box { background: var(--cream-accent); border-left: 5px solid var(--green-dark); padding: 18px; border-radius: 12px; margin-bottom: 20px; }
+    .prompt-question { font-size: 1.1rem; font-weight: 600; color: var(--green-dark); margin-top: 6px; }
+    .apersepsi-options { display: grid; gap: 12px; }
+    .choice-card { text-align: left; background: #fff; border: 2px solid #dfe7e3; border-radius: 12px; padding: 15px 18px; cursor: pointer; transition: 0.2s; display: flex; flex-direction: column; gap: 4px; }
+    .choice-card:hover { border-color: var(--gold-main); background: #fffdf7; }
+    .choice-card span { font-size: 0.9rem; color: var(--text-muted); }
+    .materi-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+    .tab-btn { background: #fff; border: 1.5px solid #cbd8d2; color: var(--text-dark); padding: 10px 16px; border-radius: 10px; font-weight: 600; cursor: pointer; transition: 0.2s; }
+    .tab-btn.active { background: var(--green-dark); color: #fff; border-color: var(--green-dark); }
+    .tab-content { display: none; }
+    .tab-content.active { display: block; animation: fadeIn 0.25s ease; }
+    .lead-text { font-size: 1.02rem; margin: 10px 0 18px; }
+    .timeline-controls { display: flex; flex-wrap: wrap; gap: 10px; margin: 14px 0; }
+    .tl-node { padding: 10px 16px; border-radius: 99px; border: 2px solid var(--gold-main); background: #fff; font-weight: 700; color: var(--green-dark); cursor: pointer; }
+    .tl-node.active { background: var(--gold-main); color: var(--green-dark); }
+    .timeline-box { background: var(--green-light); padding: 18px; border-radius: 12px; border-left: 4px solid var(--green-dark); }
+    .map-layout { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 20px; align-items: center; margin-top: 14px; }
+    .map-pin { cursor: pointer; transition: transform 0.2s; }
+    .map-pin:hover { opacity: 0.85; }
+    .map-info-box { background: var(--cream-accent); padding: 20px; border-radius: 12px; border: 1px solid var(--gold-main); }
+    .badge-gold { display: inline-block; background: var(--gold-light); color: #785507; font-size: 0.78rem; font-weight: 700; padding: 3px 10px; border-radius: 99px; margin-bottom: 8px; }
+    .stat-mini { margin-top: 12px; padding-top: 10px; border-top: 1px dashed var(--gold-main); font-size: 0.9rem; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; }
+    .person-card { background: var(--cream-bg); padding: 18px; border-radius: 12px; border: 1px solid #e2d9c5; }
+    .highlight-card { background: var(--green-light); border-color: var(--green-mid); }
+    .person-tag { font-size: 0.78rem; font-weight: 700; color: var(--green-mid); margin-bottom: 6px; }
+    .infographic-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+    .info-item { background: linear-gradient(135deg, #ffffff 0%, #f9f4e8 100%); border: 1.5px solid var(--gold-light); border-radius: 12px; padding: 18px; }
+    .info-num { display: inline-block; background: var(--green-dark); color: var(--gold-light); font-weight: 700; padding: 3px 10px; border-radius: 8px; margin-bottom: 8px; }
+    .impact-list { display: grid; gap: 14px; margin-top: 14px; }
+    .impact-card { display: flex; gap: 14px; background: var(--cream-bg); padding: 16px; border-radius: 12px; align-items: flex-start; }
+    .impact-icon { font-size: 1.6rem; }
+    .activity-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 8px; }
+    .hint-text { font-size: 0.9rem; color: var(--text-muted); margin-bottom: 14px; }
+    .match-container { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .drag-source, .drop-targets { display: flex; flex-direction: column; gap: 10px; }
+    .drag-card { background: var(--green-dark); color: #fff; padding: 13px 16px; border-radius: 10px; font-weight: 600; cursor: grab; user-select: none; border: 2px solid transparent; }
+    .drag-card.selected { border-color: var(--gold-main); box-shadow: 0 0 0 3px var(--gold-light); }
+    .drag-card.matched { opacity: 0.45; pointer-events: none; }
+    .drop-zone { background: var(--cream-bg); border: 2px dashed var(--gold-main); border-radius: 10px; padding: 13px 16px; min-height: 56px; cursor: pointer; transition: 0.2s; }
+    .drop-zone.filled { border-style: solid; border-color: var(--success); background: #dcfce7; }
+    .order-list { list-style: none; display: flex; flex-direction: column; gap: 10px; margin-bottom: 16px; }
+    .order-item { display: flex; justify-content: space-between; align-items: center; gap: 12px; background: var(--cream-bg); border: 1px solid #d6cbb3; padding: 12px 16px; border-radius: 10px; }
+    .order-controls { display: flex; gap: 6px; }
+    .tf-statement { font-size: 1.12rem; font-weight: 600; padding: 18px; background: var(--cream-accent); border-radius: 12px; margin-bottom: 16px; }
+    .tf-buttons { display: flex; gap: 12px; margin-bottom: 14px; }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 16px 0 20px; }
+    .form-group { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
+    label { font-weight: 600; font-size: 0.92rem; }
+    input, textarea { width: 100%; padding: 12px 14px; border-radius: 10px; border: 1.5px solid #cbd8d2; font-family: inherit; font-size: 0.98rem; }
+    input:focus, textarea:focus { outline: none; border-color: var(--green-dark); }
+    .quiz-topbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+    .score-pill { font-weight: 700; color: var(--green-dark); }
+    .quiz-q-text { font-size: 1.15rem; margin-bottom: 18px; }
+    .quiz-options { display: grid; gap: 10px; margin-bottom: 16px; }
+    .quiz-opt-btn { display: flex; align-items: flex-start; gap: 12px; text-align: left; background: #fff; border: 2px solid #dce5e1; padding: 13px 16px; border-radius: 10px; cursor: pointer; font-size: 0.96rem; }
+    .quiz-opt-btn:hover:not(:disabled) { border-color: var(--gold-main); background: #fffdf5; }
+    .quiz-opt-btn.correct { background: #dcfce7; border-color: var(--success); color: #14532d; font-weight: 600; }
+    .quiz-opt-btn.wrong { background: #fee2e2; border-color: var(--danger); color: #7f1d1d; }
+    .opt-letter { background: var(--green-light); color: var(--green-dark); font-weight: 700; padding: 2px 9px; border-radius: 6px; }
+    .result-card { text-align: center; }
+    .score-circle { width: 130px; height: 130px; border-radius: 50%; background: var(--green-dark); color: var(--gold-light); display: flex; flex-direction: column; align-items: center; justify-content: center; margin: 16px auto; border: 5px solid var(--gold-main); }
+    .score-circle span { font-size: 2.3rem; font-weight: 700; line-height: 1; }
+    .category-badge { display: inline-block; background: var(--gold-light); color: var(--green-dark); font-weight: 700; padding: 6px 16px; border-radius: 99px; margin-bottom: 12px; }
+    .sync-status { background: var(--cream-accent); padding: 12px; border-radius: 10px; margin: 16px 0; font-weight: 600; font-size: 0.92rem; }
+    .result-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; }
+    .feedback-panel { margin-top: 14px; padding: 14px 16px; border-radius: 10px; background: var(--green-light); border-left: 4px solid var(--green-dark); font-size: 0.95rem; }
+    .feedback-panel.error { background: #fee2e2; border-left-color: var(--danger); }
+    .hidden { display: none !important; }
+    .footer { background: var(--green-dark); color: #cbe0d8; text-align: center; padding: 16px; font-size: 0.86rem; }
+    @media (max-width: 820px) {
+      .hero-grid, .map-layout, .match-container, .form-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar" id="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <span class="brand-badge">SKI • Kelas XI MA</span>
+        <span class="brand-title">Baiat Aqabah 1</span>
+      </div>
+      <nav class="nav-steps" aria-label="Navigasi Pembelajaran">
+        <button class="nav-btn active" data-target="sec-home">Beranda</button>
+        <button class="nav-btn" data-target="sec-apersepsi">Apersepsi</button>
+        <button class="nav-btn" data-target="sec-materi">Materi</button>
+        <button class="nav-btn" data-target="sec-aktivitas">Aktivitas</button>
+        <button class="nav-btn" data-target="sec-evaluasi">Evaluasi</button>
+        <button class="nav-btn" data-target="sec-refleksi">Refleksi</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section id="sec-home" class="page-section active">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="pill-tag">Sejarah Kebudayaan Islam • Madrasah Aliyah Kelas XI</div>
+          <h1 class="hero-title">
+            MENYINGKAP SEJARAH <span class="gold-text">BAIAT AQABAH 1</span>:
+            AWAL MULA PERJANJIAN PENTING DALAM SEJARAH ISLAM
+          </h1>
+          <p class="hero-subtitle">
+            Jelajahi titik balik dakwah Rasulullah saw. di bukit Aqabah yang membuka jalan persaudaraan antara Makkah dan Yatsrib (Madinah).
+          </p>
+          <div class="cp-card">
+            <div class="cp-header">
+              <strong>Capaian Pembelajaran (CP):</strong> Peserta didik memahami hasil Baiat Aqabah 1.
+            </div>
+            <ul class="tp-list">
+              <li>Menjelaskan latar belakang terjadinya Baiat Aqabah 1.</li>
+              <li>Mengidentifikasi tokoh-tokoh yang terlibat dalam Baiat Aqabah 1.</li>
+              <li>Menguraikan isi ikrar dan hasil Baiat Aqabah 1.</li>
+              <li>Menganalisis pengaruh Baiat Aqabah 1 terhadap perkembangan dakwah Islam.</li>
+            </ul>
+          </div>
+          <div class="hero-actions">
+            <button class="btn btn-primary btn-lg" onclick="goToSection('sec-apersepsi')">Mulai Belajar →</button>
+            <a id="btn-google-docs" href="https://docs.google.com/document/d/GANTI_DENGAN_ID_GOOGLE_DOCS_ANDA/edit" target="_blank" rel="noopener" class="btn btn-outline">📄 Buka Materi Lengkap (Docs)</a>
+            <button class="btn btn-ghost" onclick="window.print()">🖨️ Cetak Ringkasan</button>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <div class="illustration-frame">
+            <svg viewBox="0 0 520 400" class="history-svg" role="img" aria-label="Ilustrasi Makkah dan Madinah">
+              <defs>
+                <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#0f3d2e" />
+                  <stop offset="65%" stop-color="#1f634b" />
+                  <stop offset="100%" stop-color="#d4af37" />
+                </linearGradient>
+                <linearGradient id="sandGrad" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#e6cfa3" />
+                  <stop offset="100%" stop-color="#c9a66b" />
+                </linearGradient>
+              </defs>
+              <rect width="520" height="400" rx="20" fill="url(#skyGrad)" />
+              <circle cx="420" cy="70" r="24" fill="#fdf6e3" opacity="0.9" />
+              <circle cx="430" cy="64" r="20" fill="#144a38" />
+              <circle cx="95" cy="55" r="2.5" fill="#fff" />
+              <circle cx="160" cy="90" r="2" fill="#fff" />
+              <circle cx="290" cy="48" r="2.5" fill="#fff" />
+              <circle cx="345" cy="105" r="2" fill="#fff" />
+              <path d="M0,265 Q120,175 250,245 T520,220 L520,400 L0,400 Z" fill="#133a2c" />
+              <path d="M0,295 Q180,235 330,285 T520,275 L520,400 L0,400 Z" fill="url(#sandGrad)" />
+              <g transform="translate(55, 195)">
+                <rect x="20" y="25" width="42" height="42" fill="#1c1917" stroke="#d4af37" stroke-width="1.5" />
+                <line x1="20" y1="36" x2="62" y2="36" stroke="#d4af37" stroke-width="2" />
+                <text x="41" y="84" text-anchor="middle" fill="#fdf6e3" font-size="12" font-weight="bold">MAKKAH</text>
+              </g>
+              <path d="M125,245 C200,195 310,195 395,235" fill="none" stroke="#f3d266" stroke-width="3" stroke-dasharray="8 6" />
+              <circle cx="260" cy="210" r="16" fill="#d4af37" />
+              <text x="260" y="214" text-anchor="middle" fill="#0f3d2e" font-size="10" font-weight="bold">AQABAH</text>
+              <g transform="translate(375, 180)">
+                <path d="M25,55 Q50,20 75,55 Z" fill="#d4af37" />
+                <rect x="20" y="55" width="60" height="28" fill="#fdf6e3" />
+                <line x1="92" y1="83" x2="92" y2="48" stroke="#5c3a21" stroke-width="4" />
+                <path d="M92,48 Q75,38 70,50 M92,48 Q110,38 114,50 M92,48 Q80,30 92,32 M92,48 Q104,30 92,32" stroke="#1b5e20" stroke-width="3" fill="none" />
+                <text x="55" y="100" text-anchor="middle" fill="#0f3d2e" font-size="12" font-weight="bold">YATSRIB</text>
+              </g>
+            </svg>
+            <p class="caption-text">Ilustrasi hubungan dakwah antara Makkah, Bukit Aqabah (Mina), dan Yatsrib.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="sec-apersepsi" class="page-section">
+      <div class="container narrow-container">
+        <div class="section-header">
+          <span class="step-badge">Tahap 1 • Pemantik Berpikir</span>
+          <h2>Apersepsi Sejarah</h2>
+          <p>Sebelum masuk ke inti peristiwa, mari analisis situasi sosial-keagamaan di Jazirah Arab saat itu.</p>
+        </div>
+        <div class="card apersepsi-card">
+          <div class="question-box">
+            <span class="q-icon">💡</span>
+            <h3>Pertanyaan Pemantik:</h3>
+            <p class="prompt-question">"Mengapa penduduk Yatsrib bersedia menerima dakwah Rasulullah saw. ketika sebagian penduduk Makkah justru menentangnya?"</p>
+          </div>
+          <div class="apersepsi-options">
+            <p class="instruction-label">Pilih alasan yang menurutmu paling memengaruhi sikap penduduk Yatsrib:</p>
+            <button class="choice-card" onclick="handleApersepsi('faktor_yahudi')">
+              <strong>A. Informasi dari Kaum Yahudi Yatsrib</strong>
+              <span>Penduduk Yatsrib sering mendengar ahli kitab Yahudi membicarakan akan datangnya seorang Nabi akhir zaman.</span>
+            </button>
+            <button class="choice-card" onclick="handleApersepsi('konflik_suku')">
+              <strong>B. Kebutuhan Pemimpin Pemersatu Konflik</strong>
+              <span>Suku Aus dan Khazraj lelah berperang saudara (Perang Bu'ats) dan mendambakan sosok penengah yang adil.</span>
+            </button>
+            <button class="choice-card" onclick="handleApersepsi('ekonomi')">
+              <strong>C. Mencari Keuntungan Dagang Semata</strong>
+              <span>Penduduk Yatsrib ingin menguasai jalur perdagangan Quraisy di Makkah melalui perjanjian politik.</span>
+            </button>
+          </div>
+          <div id="apersepsi-feedback" class="feedback-panel hidden"></div>
+        </div>
+        <div class="section-footer">
+          <button class="btn btn-outline" onclick="goToSection('sec-home')">← Kembali</button>
+          <button class="btn btn-primary" onclick="goToSection('sec-materi')">Lanjut ke Materi →</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="sec-materi" class="page-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="step-badge">Tahap 2 • Eksplorasi Konsep</span>
+          <h2>Materi Interaktif Baiat Aqabah 1</h2>
+          <p>Klik setiap tab materi di bawah ini untuk mempelajari kronologi, peta lokasi, dan infografis perjanjian.</p>
+        </div>
+        <div class="materi-tabs" role="tablist">
+          <button class="tab-btn active" data-tab="tab-1">1. Latar Belakang</button>
+          <button class="tab-btn" data-tab="tab-2">2. Pertemuan di Aqabah</button>
+          <button class="tab-btn" data-tab="tab-3">3. Tokoh yang Terlibat</button>
+          <button class="tab-btn" data-tab="tab-4">4. Isi Ikrar Baiat</button>
+          <button class="tab-btn" data-tab="tab-5">5. Hasil & Dampak</button>
+        </div>
+
+        <div id="tab-1" class="tab-content active">
+          <div class="card">
+            <h3>1. Latar Belakang Terjadinya Baiat Aqabah 1</h3>
+            <p class="lead-text">Setelah wafatnya Abu Thalib dan Khadijah r.a. pada tahun ke-10 kenabian (<em>'Amul Huzni</em>), tekanan kafir Quraisy di Makkah semakin berat. Rasulullah saw. mulai memperluas dakwah kepada kabilah-kabilah yang datang berhaji.</p>
+            <h4 class="sub-heading">⏳ Timeline Perjalanan Menuju Baiat Aqabah 1 (Klik Tahun)</h4>
+            <div class="timeline-controls">
+              <button class="tl-node active" onclick="showTimeline(0, this)">619 M (Thn 10 Kenabian)</button>
+              <button class="tl-node" onclick="showTimeline(1, this)">620 M (Musim Haji Thn 11)</button>
+              <button class="tl-node" onclick="showTimeline(2, this)">621 M (Musim Haji Thn 12)</button>
+            </div>
+            <div id="timeline-display" class="timeline-box"></div>
+          </div>
+        </div>
+
+        <div id="tab-2" class="tab-content">
+          <div class="card">
+            <h3>2. Pertemuan Rasulullah dengan Penduduk Yatsrib</h3>
+            <div class="map-layout">
+              <div class="map-visual">
+                <svg viewBox="0 0 460 320" class="map-svg" role="img" aria-label="Peta Makkah, Mina/Aqabah, dan Yatsrib">
+                  <rect width="460" height="320" rx="16" fill="#f7f1e1" stroke="#d4af37" stroke-width="2" />
+                  <path d="M0,0 L95,0 Q120,160 80,320 L0,320 Z" fill="#cde4e1" />
+                  <text x="38" y="165" fill="#2c6e68" font-size="11" transform="rotate(-82 38 165)" font-weight="bold">LAUT MERAH</text>
+                  <path d="M185,65 C195,130 220,185 215,245" fill="none" stroke="#1b5e20" stroke-width="3" stroke-dasharray="6 4" />
+                  <path d="M215,245 L268,238" fill="none" stroke="#b8860b" stroke-width="3" />
+                  <g class="map-pin" onclick="selectMapPoint('yatsrib')">
+                    <circle cx="185" cy="65" r="14" fill="#14532d" />
+                    <circle cx="185" cy="65" r="6" fill="#facc15" />
+                    <text x="206" y="70" fill="#14532d" font-weight="bold" font-size="13">Yatsrib (Madinah)</text>
+                  </g>
+                  <g class="map-pin" onclick="selectMapPoint('makkah')">
+                    <circle cx="215" cy="245" r="14" fill="#14532d" />
+                    <circle cx="215" cy="245" r="6" fill="#facc15" />
+                    <text x="142" y="250" fill="#14532d" font-weight="bold" font-size="13">Makkah</text>
+                  </g>
+                  <g class="map-pin" onclick="selectMapPoint('aqabah')">
+                    <circle cx="272" cy="238" r="16" fill="#b45309" />
+                    <circle cx="272" cy="238" r="6" fill="#fff" />
+                    <text x="294" y="242" fill="#92400e" font-weight="bold" font-size="13">Bukit Aqabah (Mina)</text>
+                  </g>
+                </svg>
+                <p class="hint-text">👆 Klik titik lokasi pada peta untuk melihat keterangan historisnya.</p>
+              </div>
+              <div id="map-detail-card" class="map-info-box">
+                <span class="badge-gold">Lokasi Utama Peristiwa</span>
+                <h4>Bukit Aqabah (Lembah Mina)</h4>
+                <p>Terletak di antara Mina dan Makkah (sekitar 3–4 km dari Masjidil Haram). Tempat ini dipilih karena tersembunyi di celah perbukitan.</p>
+                <div class="stat-mini"><strong>Jarak Yatsrib – Makkah:</strong> ± 450 km (10–12 hari perjalanan unta).</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="tab-3" class="tab-content">
+          <div class="card">
+            <h3>3. Tokoh-Tokoh yang Terlibat dalam Baiat Aqabah 1</h3>
+            <p class="lead-text">Sebanyak <strong>12 orang penduduk Yatsrib</strong> hadir membaiat Rasulullah saw. pada tahun ke-12 kenabian (621 M).</p>
+            <div class="grid-3">
+              <div class="person-card">
+                <div class="person-tag">Suku Khazraj (10 Orang)</div>
+                <h4>As'ad bin Zurarah</h4>
+                <p>Pelopor dakwah pertama di Yatsrib yang mengajak kaumnya bertemu Rasulullah saw.</p>
+              </div>
+              <div class="person-card">
+                <div class="person-tag">Suku Khazraj</div>
+                <h4>Ubadah bin Shamit</h4>
+                <p>Pemimpin kabilah Khazraj yang teguh memegang janji setia.</p>
+              </div>
+              <div class="person-card">
+                <div class="person-tag">Suku Aus (2 Orang)</div>
+                <h4>Abul Haitsam & Uwaim bin Sa'idah</h4>
+                <p>Dua perwakilan suku Aus yang menandai berakhirnya permusuhan lama.</p>
+              </div>
+              <div class="person-card highlight-card">
+                <div class="person-tag gold">Duta Islam Pertama</div>
+                <h4>Mush'ab bin Umair r.a.</h4>
+                <p>Utusan muda dari Makkah yang dikirim untuk mengajarkan Al-Qur'an.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="tab-4" class="tab-content">
+          <div class="card">
+            <h3>4. Infografis 6 Poin Isi Ikrar Baiat Aqabah 1</h3>
+            <p class="lead-text">Baiat Aqabah 1 dikenal juga sebagai <strong>Bai'at an-Nisa'</strong> (Baiat Wanita).</p>
+            <div class="infographic-grid">
+              <div class="info-item"><span class="info-num">01</span><h4>Tidak Menyekutukan Allah</h4><p>Komitmen tauhid murni.</p></div>
+              <div class="info-item"><span class="info-num">02</span><h4>Tidak Mencuri</h4><p>Menjaga kehormatan harta orang lain.</p></div>
+              <div class="info-item"><span class="info-num">03</span><h4>Tidak Berzina</h4><p>Menjaga kesucian diri dan moralitas.</p></div>
+              <div class="info-item"><span class="info-num">04</span><h4>Tidak Membunuh Anak-Anak</h4><p>Melindungi hak hidup generasi.</p></div>
+              <div class="info-item"><span class="info-num">05</span><h4>Tidak Berbuat Dusta / Fitnah</h4><p>Menjauhi kebohongan sosial.</p></div>
+              <div class="info-item"><span class="info-num">06</span><h4>Taat dalam Kebaikan</h4><p>Patuh kepada kebaikan (ma'ruf).</p></div>
+            </div>
+          </div>
+        </div>
+
+        <div id="tab-5" class="tab-content">
+          <div class="card">
+            <h3>5. Hasil dan Dampak Baiat Aqabah 1 bagi Perkembangan Islam</h3>
+            <div class="impact-list">
+              <div class="impact-card"><div class="impact-icon">🕊️</div><div><h4>1. Pengiriman Duta Dakwah</h4><p>Mush'ab bin Umair diutus membina keislaman penduduk Yatsrib.</p></div></div>
+              <div class="impact-card"><div class="impact-icon">🤝</div><div><h4>2. Perdamaian Suku Aus & Khazraj</h4><p>Permusuhan puluhan tahun mencair dalam ikatan iman.</p></div></div>
+              <div class="impact-card"><div class="impact-icon">🕌</div><div><h4>3. Basis Masyarakat Muslim</h4><p>Hampir seluruh rumah tangga di Yatsrib mengenal Islam.</p></div></div>
+              <div class="impact-card"><div class="impact-icon">🧭</div><div><h4>4. Fondasi Menuju Hijrah</h4><p>Membuka jalan bagi Baiat Aqabah 2 dan hijrah ke Madinah.</p></div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-footer">
+          <button class="btn btn-outline" onclick="goToSection('sec-apersepsi')">← Apersepsi</button>
+          <button class="btn btn-primary" onclick="goToSection('sec-aktivitas')">Lanjut ke Aktivitas →</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="sec-aktivitas" class="page-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="step-badge">Tahap 3 • Latihan Interaktif</span>
+          <h2>Aktivitas Belajar Mandiri</h2>
+          <p>Uji pemahamanmu melalui tiga permainan edukatif berikut.</p>
+        </div>
+
+        <div class="card activity-block">
+          <div class="activity-head">
+            <h3>Aktivitas 1: Cocokkan Isi Baiat Aqabah 1</h3>
+            <button class="btn btn-sm btn-outline" onclick="resetMatchGame()">Reset</button>
+          </div>
+          <p class="hint-text">Seret atau ketuk kartu pernyataan di kiri ke kotak makna yang sesuai di kanan.</p>
+          <div class="match-container">
+            <div class="drag-source" id="drag-items"></div>
+            <div class="drop-targets" id="drop-zones"></div>
+          </div>
+          <div id="match-feedback" class="feedback-panel hidden"></div>
+        </div>
+
+        <div class="card activity-block">
+          <div class="activity-head">
+            <h3>Aktivitas 2: Susun Kronologi Peristiwa</h3>
+            <button class="btn btn-sm btn-outline" onclick="resetOrderGame()">Acak Ulang</button>
+          </div>
+          <p class="hint-text">Urutkan rangkaian peristiwa dari yang paling awal (atas) hingga akhir (bawah).</p>
+          <ul id="order-list" class="order-list"></ul>
+          <div class="activity-actions">
+            <button class="btn btn-primary" onclick="checkOrderGame()">Periksa Urutan</button>
+          </div>
+          <div id="order-feedback" class="feedback-panel hidden"></div>
+        </div>
+
+        <div class="card activity-block">
+          <div class="activity-head">
+            <h3>Aktivitas 3: Tantangan Benar atau Salah</h3>
+            <span id="tf-progress" class="badge-gold">Pernyataan 1 / 5</span>
+          </div>
+          <div id="tf-box" class="tf-box">
+            <p id="tf-statement" class="tf-statement"></p>
+            <div class="tf-buttons">
+              <button class="btn btn-success" onclick="answerTF(true)">✔️ BENAR</button>
+              <button class="btn btn-danger" onclick="answerTF(false)">✖️ SALAH</button>
+            </div>
+            <div id="tf-feedback" class="feedback-panel hidden"></div>
+            <button id="tf-next-btn" class="btn btn-outline hidden" onclick="nextTF()">Pernyataan Berikutnya →</button>
+          </div>
+        </div>
+
+        <div class="section-footer">
+          <button class="btn btn-outline" onclick="goToSection('sec-materi')">← Materi</button>
+          <button class="btn btn-primary" onclick="goToSection('sec-evaluasi')">Mulai Evaluasi Akhir →</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="sec-evaluasi" class="page-section">
+      <div class="container narrow-container">
+        <div class="section-header">
+          <span class="step-badge">Tahap 4 • Penilaian Pemahaman</span>
+          <h2>Evaluasi Akhir (10 Soal Pilihan Ganda)</h2>
+          <p>Isi identitas terlebih dahulu sebelum mengerjakan soal.</p>
+        </div>
+
+        <div id="quiz-intro" class="card">
+          <h3>Data Peserta Didik</h3>
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="student-name">Nama Lengkap</label>
+              <input type="text" id="student-name" placeholder="Contoh: Ahmad Fauzan" required />
+            </div>
+            <div class="form-group">
+              <label for="student-class">Kelas</label>
+              <input type="text" id="student-class" placeholder="Contoh: XI IPA 1" required />
+            </div>
+          </div>
+          <button class="btn btn-primary btn-lg" onclick="startQuiz()">Mulai Mengerjakan Evaluasi</button>
+        </div>
+
+        <div id="quiz-area" class="card hidden">
+          <div class="quiz-topbar">
+            <span id="quiz-counter" class="badge-gold">Soal 1 dari 10</span>
+            <span id="quiz-live-score" class="score-pill">Skor Sementara: 0</span>
+          </div>
+          <h3 id="quiz-question" class="quiz-q-text"></h3>
+          <div id="quiz-options" class="quiz-options"></div>
+          <div id="quiz-explanation" class="feedback-panel hidden"></div>
+          <div class="quiz-nav">
+            <button id="quiz-next-btn" class="btn btn-primary hidden" onclick="nextQuizQuestion()">Soal Selanjutnya →</button>
+          </div>
+        </div>
+
+        <div id="quiz-result" class="card result-card hidden">
+          <h3>Hasil Evaluasi Pembelajaran</h3>
+          <div class="score-circle">
+            <span id="final-score-num">0</span>
+            <small>/ 100</small>
+          </div>
+          <div id="final-category" class="category-badge">Kategori</div>
+          <p id="final-summary-text" class="result-desc"></p>
+          <div id="gsheet-status" class="sync-status">⏳ Mengirim hasil evaluasi ke Google Spreadsheet...</div>
+          <div class="result-actions">
+            <button class="btn btn-outline" onclick="restartQuiz()">🔄 Ulangi Evaluasi</button>
+            <button class="btn btn-primary" onclick="goToSection('sec-refleksi')">Lanjut ke Refleksi →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="sec-refleksi" class="page-section">
+      <div class="container narrow-container">
+        <div class="section-header">
+          <span class="step-badge">Tahap 5 • Pemaknaan Nilai</span>
+          <h2>Refleksi Pembelajaran</h2>
+          <p>Hubungkan nilai-nilai sejarah Baiat Aqabah 1 dengan kehidupan bermasyarakat.</p>
+        </div>
+        <div class="card">
+          <div class="question-box">
+            <span class="q-icon">✍️</span>
+            <h3>Pertanyaan Reflektif:</h3>
+            <p class="prompt-question">"Menurut pendapatmu, mengapa isi Baiat Aqabah 1 menjadi landasan penting bagi perkembangan masyarakat Islam?"</p>
+          </div>
+          <div class="form-group">
+            <label for="reflection-input">Tuliskan pendapat dan analisis singkatmu:</label>
+            <textarea id="reflection-input" rows="5" placeholder="Tuliskan refleksimu di sini..."></textarea>
+          </div>
+          <div class="hero-actions">
+            <button class="btn btn-primary" onclick="submitReflection()">Simpan & Kirim Refleksi</button>
+            <a href="https://docs.google.com/document/d/GANTI_DENGAN_ID_GOOGLE_DOCS_ANDA/edit" target="_blank" rel="noopener" class="btn btn-outline">📄 Buka Materi Lengkap</a>
+          </div>
+          <div id="reflection-feedback" class="feedback-panel hidden"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>Media Pembelajaran Interaktif SKI Kelas XI Madrasah Aliyah • Materi Baiat Aqabah 1</p>
+    </div>
+  </footer>
+
+  <script>
+    const CONFIG = {
+      GOOGLE_APPS_SCRIPT_URL: "https://script.google.com/macros/s/GANTI_DENGAN_DEPLOYMENT_ID_ANDA/exec",
+      GOOGLE_DOCS_URL: "https://docs.google.com/document/d/GANTI_DENGAN_ID_GOOGLE_DOCS_ANDA/edit"
+    };
+
+    function goToSection(sectionId) {
+      document.querySelectorAll(".page-section").forEach(sec => sec.classList.remove("active"));
+      document.getElementById(sectionId).classList.add("active");
+      document.querySelectorAll(".nav-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.target === sectionId);
+      });
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    document.querySelectorAll(".nav-btn").forEach(btn => {
+      btn.addEventListener("click", () => goToSection(btn.dataset.target));
+    });
+
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll(".tab-content").forEach(c => c.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById(btn.dataset.tab).classList.add("active");
+      });
+    });
+
+    function handleApersepsi(choice) {
+      const fb = document.getElementById("apersepsi-feedback");
+      fb.classList.remove("hidden", "error");
+      if (choice === "faktor_yahudi") {
+        fb.innerHTML = `<strong>Tepat sekali!</strong> Penduduk Yatsrib hidup berdampingan dengan kaum Yahudi yang sering membicarakan kedatangan nabi baru.`;
+      } else if (choice === "konflik_suku") {
+        fb.innerHTML = `<strong>Analisis yang tajam!</strong> Konflik berkepanjangan antara suku Aus dan Khazraj membuat penduduk Yatsrib merindukan pemimpin adil.`;
+      } else {
+        fb.classList.add("error");
+        fb.innerHTML = `<strong>Kurang tepat.</strong> Penerimaan penduduk Yatsrib didorong kesiapan spiritual dan perdamaian antar-suku.`;
+      }
+    }
+
+    const timelineData = [
+      { title: "Tahun ke-10 Kenabian (619 M) — Tahun Kesedihan ('Amul Huzni)", desc: "Wafatnya Khadijah r.a. dan Abu Thalib membuat dakwah di Makkah menghadapi boikot." },
+      { title: "Musim Haji Tahun ke-11 Kenabian (620 M) — Pertemuan 6 Pemuda Khazraj", desc: "Di bukit Aqabah, Rasulullah saw. bertemu 6 pemuda suku Khazraj dari Yatsrib." },
+      { title: "Musim Haji Tahun ke-12 Kenabian (621 M) — Terjadinya Baiat Aqabah 1", desc: "Sebanyak 12 penduduk Yatsrib (10 Khazraj, 2 Aus) berbaiat kepada Rasulullah saw." }
+    ];
+
+    function showTimeline(index, el) {
+      document.querySelectorAll(".tl-node").forEach(n => n.classList.remove("active"));
+      if (el) el.classList.add("active");
+      const item = timelineData[index];
+      document.getElementById("timeline-display").innerHTML = `<h4>${item.title}</h4><p style="margin-top:6px;">${item.desc}</p>`;
+    }
+    showTimeline(0);
+
+    const mapDetails = {
+      aqabah: { badge: "Lokasi Utama", title: "Bukit Aqabah (Lembah Mina)", desc: "Celah bukit tersembunyi di antara Mina dan Makkah untuk pertemuan rahasia.", stat: "Peserta: 12 orang" },
+      makkah: { badge: "Titik Awal", title: "Kota Makkah", desc: "Pusat dakwah pertama selama 13 tahun.", stat: "Periode: Tahun ke-12 Kenabian" },
+      yatsrib: { badge: "Basis Baru", title: "Kota Yatsrib (Madinah)", desc: "Kota subur tempat Mush'ab bin Umair dikirim sebagai duta Islam.", stat: "Duta: Mush'ab bin Umair" }
+    };
+
+    function selectMapPoint(key) {
+      const d = mapDetails[key];
+      document.getElementById("map-detail-card").innerHTML = `<span class="badge-gold">${d.badge}</span><h4>${d.title}</h4><p>${d.desc}</p><div class="stat-mini"><strong>Info Kunci:</strong> ${d.stat}</div>`;
+    }
+
+    const matchPairs = [
+      { id: "m1", term: "Tidak menyekutukan Allah", def: "Komitmen tauhid murni." },
+      { id: "m2", term: "Tidak berbuat dusta/fitnah", def: "Menjaga kejujuran ucapan." },
+      { id: "m3", term: "Taat dalam perkara ma'ruf", def: "Patuh dalam kebaikan." },
+      { id: "m4", term: "Tidak membunuh anak-anak", def: "Melindungi hak hidup generasi." }
+    ];
+
+    let selectedDragId = null;
+    let matchedCount = 0;
+
+    function initMatchGame() {
+      selectedDragId = null;
+      matchedCount = 0;
+      const sourceEl = document.getElementById("drag-items");
+      const targetEl = document.getElementById("drop-zones");
+      document.getElementById("match-feedback").classList.add("hidden");
+      const st = [...matchPairs].sort(() => Math.random() - 0.5);
+      const sd = [...matchPairs].sort(() => Math.random() - 0.5);
+      sourceEl.innerHTML = st.map(item => `<div class="drag-card" draggable="true" data-id="${item.id}" id="drag-${item.id}">${item.term}</div>`).join("");
+      targetEl.innerHTML = sd.map(item => `<div class="drop-zone" data-target-id="${item.id}"><small style="color:#52615b;display:block;">Makna:</small><span>${item.def}</span></div>`).join("");
+
+      document.querySelectorAll(".drag-card").forEach(card => {
+        card.addEventListener("dragstart", e => { e.dataTransfer.setData("text/plain", card.dataset.id); selectedDragId = card.dataset.id; });
+        card.addEventListener("click", () => {
+          document.querySelectorAll(".drag-card").forEach(c => c.classList.remove("selected"));
+          card.classList.add("selected");
+          selectedDragId = card.dataset.id;
+        });
+      });
+
+      document.querySelectorAll(".drop-zone").forEach(zone => {
+        zone.addEventListener("dragover", e => e.preventDefault());
+        zone.addEventListener("drop", e => { e.preventDefault(); evaluateMatch(e.dataTransfer.getData("text/plain") || selectedDragId, zone); });
+        zone.addEventListener("click", () => { if (selectedDragId) evaluateMatch(selectedDragId, zone); });
+      });
+    }
+
+    function evaluateMatch(draggedId, zone) {
+      if (!draggedId || zone.classList.contains("filled")) return;
+      const targetId = zone.dataset.targetId;
+      const fb = document.getElementById("match-feedback");
+      if (draggedId === targetId) {
+        const draggedEl = document.getElementById(`drag-${draggedId}`);
+        draggedEl.classList.remove("selected");
+        draggedEl.classList.add("matched");
+        zone.classList.add("filled");
+        zone.innerHTML = `<strong>✔️ ${draggedEl.textContent.trim()}</strong>`;
+        selectedDragId = null;
+        matchedCount++;
+        fb.classList.remove("hidden", "error");
+        fb.textContent = matchedCount === matchPairs.length ? "Luar biasa! Semua isi ikrar cocok." : "Cocok! Lanjutkan.";
+      } else {
+        fb.classList.remove("hidden");
+        fb.classList.add("error");
+        fb.textContent = "Belum sesuai. Coba perhatikan kembali.";
+      }
+    }
+    function resetMatchGame() { initMatchGame(); }
+    initMatchGame();
+
+    const correctEvents = [
+      "Tekanan kafir Quraisy di Makkah meningkat setelah wafatnya Abu Thalib dan Khadijah r.a.",
+      "Rasulullah saw. bertemu 6 pemuda suku Khazraj dari Yatsrib pada musim haji tahun ke-11.",
+      "Sebanyak 12 penduduk Yatsrib berbaiat kepada Rasulullah saw. di Bukit Aqabah.",
+      "Rasulullah saw. mengutus Mush'ab bin Umair ke Yatsrib sebagai duta dakwah.",
+      "Islam berkembang pesat di Yatsrib dan mempersatukan suku Aus serta Khazraj."
+    ];
+    let currentEvents = [];
+
+    function resetOrderGame() {
+      currentEvents = [...correctEvents].sort(() => Math.random() - 0.5);
+      document.getElementById("order-feedback").classList.add("hidden");
+      renderOrderList();
+    }
+    function renderOrderList() {
+      document.getElementById("order-list").innerHTML = currentEvents.map((ev, idx) => `
+        <li class="order-item">
+          <span><strong>${idx + 1}.</strong> ${ev}</span>
+          <div class="order-controls">
+            <button class="btn btn-sm btn-ghost" onclick="moveEvent(${idx}, -1)" ${idx === 0 ? "disabled" : ""}>▲</button>
+            <button class="btn btn-sm btn-ghost" onclick="moveEvent(${idx}, 1)" ${idx === currentEvents.length - 1 ? "disabled" : ""}>▼</button>
+          </div>
+        </li>`).join("");
+    }
+    function moveEvent(index, dir) {
+      const newIdx = index + dir;
+      if (newIdx < 0 || newIdx >= currentEvents.length) return;
+      [currentEvents[index], currentEvents[newIdx]] = [currentEvents[newIdx], currentEvents[index]];
+      renderOrderList();
+    }
+    function checkOrderGame() {
+      const isCorrect = currentEvents.every((val, i) => val === correctEvents[i]);
+      const fb = document.getElementById("order-feedback");
+      fb.classList.remove("hidden", "error");
+      fb.innerHTML = isCorrect ? "<strong>Sempurna!</strong> Urutan kronologi sudah tepat." : "<strong>Urutan belum tepat.</strong> Periksa kembali alurnya.";
+    }
+    resetOrderGame();
+
+    const tfQuestions = [
+      { stmt: "Baiat Aqabah 1 diikuti oleh 12 orang penduduk Yatsrib (10 Khazraj dan 2 Aus).", ans: true, exp: "Benar." },
+      { stmt: "Baiat Aqabah 1 memuat kewajiban berperang membela Rasulullah saw. dengan senjata.", ans: false, exp: "Salah. Kewajiban perang ada pada Baiat Aqabah 2." },
+      { stmt: "Mush'ab bin Umair r.a. diutus ke Yatsrib sebagai duta dakwah pertama.", ans: true, exp: "Benar." },
+      { stmt: "Baiat Aqabah 1 dilakukan secara terbuka di tengah Ka'bah.", ans: false, exp: "Salah. Dilakukan secara rahasia di celah Bukit Aqabah." },
+      { stmt: "Baiat Aqabah 1 meredakan permusuhan lama antara suku Aus dan Khazraj.", ans: true, exp: "Benar." }
+    ];
+    let tfIndex = 0;
+
+    function renderTF() {
+      const item = tfQuestions[tfIndex];
+      document.getElementById("tf-progress").textContent = `Pernyataan ${tfIndex + 1} / ${tfQuestions.length}`;
+      document.getElementById("tf-statement").textContent = item.stmt;
+      document.getElementById("tf-feedback").classList.add("hidden");
+      document.getElementById("tf-next-btn").classList.add("hidden");
+    }
+    function answerTF(userAns) {
+      const item = tfQuestions[tfIndex];
+      const fb = document.getElementById("tf-feedback");
+      fb.classList.remove("hidden", "error");
+      fb.innerHTML = (userAns === item.ans) ? `<strong>Tepat!</strong> ${item.exp}` : `<strong>Kurang Tepat.</strong> ${item.exp}`;
+      if (tfIndex < tfQuestions.length - 1) document.getElementById("tf-next-btn").classList.remove("hidden");
+    }
+    function nextTF() { tfIndex++; renderTF(); }
+    renderTF();
+
+    const quizBank = [
+      { q: "Faktor utama penduduk Yatsrib terbuka menerima dakwah Rasulullah saw. adalah...", options: ["Kaum Yahudi membicarakan nabi baru dan butuh pemimpin pemersatu", "Ingin kerja sama militer menyerang Quraisy", "Hubungan kekerabatan Bani Umayyah", "Krisisi pangan di Yatsrib", "Belum mengenal tradisi keagamaan"], correctIndex: 0, rationale: "Informasi ahli kitab dan konflik internal membuat mereka butuh penengah." },
+      { q: "Pernyataan yang tepat mengenai Baiat Aqabah 1...", options: ["Tahun ke-12 kenabian, 12 orang, ikrar tauhid/akhlak", "Tahun ke-11 kenabian, 75 orang", "Diikuti seluruh penduduk Madinah", "Dilakukan di Madinah", "Dipimpin oleh Abu Bakar"], correctIndex: 0, rationale: "Diikuti 12 orang pada tahun ke-12 kenabian." },
+      { q: "Mengapa Baiat Aqabah 1 dilakukan malam hari secara sembunyi-sembunyi di Bukit Aqabah?", options: ["Menghindari pengawasan kaum kafir Quraisy", "Adat istiadat setempat", "Atas permintaan musuh", "Agar cuaca tidak panas", "Dekat dengan pasar"], correctIndex: 0, rationale: "Menghindari intimidasi kafir Quraisy." },
+      { q: "Baiat Aqabah 1 disebut juga sebagai Bai'at an-Nisa' karena...", options: ["Memuat ikrar akhlak dan tauhid tanpa kewajiban perang", "Pesertanya wanita semua", "Dipimpin wanita", "Khusus masalah keluarga", "Saran Siti Aisyah"], correctIndex: 0, rationale: "Substansi mirip baiat wanita." },
+      { q: "Isi ikrar untuk tidak berbuat dusta bertujuan untuk...", options: ["Menjaga kejujuran dan membangun kepercayaan sosial", "Meningkatkan diplomasi dagang", "Mencatat utang piutang", "Melarang keluar kota", "Menghapus suku"], correctIndex: 0, rationale: "Membersihkan masyarakat dari fitnah." },
+      { q: "Tujuan pengutusan Mush'ab bin Umair ke Yatsrib adalah...", options: ["Mengajarkan Al-Qur'an dan membina pemahaman Islam", "Menyusun pasukan perang", "Membangun benteng", "Mengumpulkan zakat", "Menjadi kepala suku"], correctIndex: 0, rationale: "Sebagai duta pendidikan Islam pertama." },
+      { q: "Tokoh Khazraj yang menjadi pelopor awal dakwah di Yatsrib adalah...", options: ["As'ad bin Zurarah", "Abu Sufyan", "Waraqah", "Zaid", "Abdullah bin Ubay"], correctIndex: 0, rationale: "As'ad bin Zurarah adalah pelopor Ansar." },
+      { q: "Kehadiran suku Aus dan Khazraj bersama-sama menunjukkan...", options: ["Rekonsiliasi dan perdamaian antarsuku", "Dominasi politik", "Pengusiran Yahudi", "Aliansi dagang", "Penyatuan bahasa"], correctIndex: 0, rationale: "Islam mendamaikan Perang Bu'ats." },
+      { q: "Hubungan Baiat Aqabah 1 dengan peristiwa Hijrah adalah...", options: ["Menjadi fondasi iman yang mengantar ke Baiat Aqabah 2 dan hijrah", "Perintah hijrah langsung malam itu", "Membatalkan hijrah", "Pindah ke Habasyah", "Tidak ada hubungan"], correctIndex: 0, rationale: "Menjadi fondasi awal perlindungan." },
+      { q: "Keteladanan Baiat Aqabah 1 bagi pelajar Madrasah Aliyah adalah...", options: ["Menjaga integritas, menjauhi hoaks, dan konsisten dalam kebaikan", "Mengisolasi diri", "Fanatisme kelompok", "Menolak kerja sama", "Hanya menghafal sejarah"], correctIndex: 0, rationale: "Menjunjung kejujuran dan tanggung jawab sosial." }
+    ];
+
+    let quizState = { studentName: "", studentClass: "", currentIdx: 0, score: 0, preparedQuestions: [] };
+
+    function startQuiz() {
+      const name = document.getElementById("student-name").value.trim();
+      const cls = document.getElementById("student-class").value.trim();
+      if (!name || !cls) { alert("Isi Nama dan Kelas terlebih dahulu."); return; }
+      quizState.studentName = name; quizState.studentClass = cls; quizState.currentIdx = 0; quizState.score = 0;
+      quizState.preparedQuestions = quizBank.map(item => {
+        const mapped = item.options.map((text, idx) => ({ text, isCorrect: idx === item.correctIndex }));
+        return { q: item.q, options: mapped.sort(() => Math.random() - 0.5), rationale: item.rationale };
+      });
+      document.getElementById("quiz-intro").classList.add("hidden");
+      document.getElementById("quiz-result").classList.add("hidden");
+      document.getElementById("quiz-area").classList.remove("hidden");
+      renderQuizQuestion();
+    }
+
+    function renderQuizQuestion() {
+      const current = quizState.preparedQuestions[quizState.currentIdx];
+      const letters = ["A", "B", "C", "D", "E"];
+      document.getElementById("quiz-counter").textContent = `Soal ${quizState.currentIdx + 1} dari 10`;
+      document.getElementById("quiz-live-score").textContent = `Skor Sementara: ${quizState.score}`;
+      document.getElementById("quiz-question").innerText = current.q;
+      document.getElementById("quiz-explanation").classList.add("hidden", "error");
+      document.getElementById("quiz-next-btn").classList.add("hidden");
+      document.getElementById("quiz-options").innerHTML = current.options.map((opt, idx) => `
+        <button class="quiz-opt-btn" onclick="selectQuizAnswer(${idx})">
+          <span class="opt-letter">${letters[idx]}</span>
+          <span>${opt.text}</span>
+        </button>`).join("");
+    }
+
+    function selectQuizAnswer(selectedIdx) {
+      const current = quizState.preparedQuestions[quizState.currentIdx];
+      const buttons = document.querySelectorAll(".quiz-opt-btn");
+      const expBox = document.getElementById("quiz-explanation");
+      buttons.forEach((btn, idx) => {
+        btn.disabled = true;
+        if (current.options[idx].isCorrect) btn.classList.add("correct");
+        else if (idx === selectedIdx) btn.classList.add("wrong");
+      });
+      if (current.options[selectedIdx].isCorrect) {
+        quizState.score += 10;
+        document.getElementById("quiz-live-score").textContent = `Skor Sementara: ${quizState.score}`;
+        expBox.classList.remove("hidden", "error");
+        expBox.innerHTML = `<strong>✔️ Benar! (+10 poin)</strong><br>${current.rationale}`;
+      } else {
+        expBox.classList.remove("hidden"); expBox.classList.add("error");
+        expBox.innerHTML = `<strong>✖️ Kurang Tepat.</strong><br>${current.rationale}`;
+      }
+      const nextBtn = document.getElementById("quiz-next-btn");
+      nextBtn.textContent = (quizState.currentIdx === quizState.preparedQuestions.length - 1) ? "Lihat Hasil Akhir →" : "Soal Selanjutnya →";
+      nextBtn.classList.remove("hidden");
+    }
+
+    function nextQuizQuestion() {
+      if (quizState.currentIdx < quizState.preparedQuestions.length - 1) { quizState.currentIdx++; renderQuizQuestion(); }
+      else { finishQuiz(); }
+    }
+
+    function getScoreCategory(score) {
+      if (score >= 90) return "Sangat Baik (Mumtaz)";
+      if (score >= 75) return "Baik (Jayyid Jiddan)";
+      if (score >= 60) return "Cukup (Jayyid)";
+      return "Perlu Pendalaman Materi";
+    }
+
+    function finishQuiz() {
+      document.getElementById("quiz-area").classList.add("hidden");
+      document.getElementById("quiz-result").classList.remove("hidden");
+      const finalScore = quizState.score;
+      const category = getScoreCategory(finalScore);
+      document.getElementById("final-score-num").textContent = finalScore;
+      document.getElementById("final-category").textContent = `Predikat: ${category}`;
+      document.getElementById("final-summary-text").textContent = `Terima kasih, ${quizState.studentName} (${quizState.studentClass}). Evaluasi selesai.`;
+      sendResultToGoogleSheets({ nama: quizState.studentName, kelas: quizState.studentClass, tanggal: new Date().toLocaleString("id-ID"), skor: finalScore, hasil: category });
+    }
+
+    function restartQuiz() {
+      document.getElementById("quiz-result").classList.add("hidden");
+      document.getElementById("quiz-intro").classList.remove("hidden");
+    }
+
+    function sendResultToGoogleSheets(payload) {
+      const statusEl = document.getElementById("gsheet-status");
+      if (CONFIG.GOOGLE_APPS_SCRIPT_URL.includes("GANTI_DENGAN")) {
+        statusEl.innerHTML = "⚠️ Mode Simulasi: URL Google Apps Script belum diatur. Data tampil di layar.";
+        return;
+      }
+      statusEl.textContent = "⏳ Mengirim hasil ke Google Spreadsheet...";
+      fetch(CONFIG.GOOGLE_APPS_SCRIPT_URL, { method: "POST", mode: "no-cors", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) })
+        .then(() => { statusEl.innerHTML = "✅ <strong>Berhasil!</strong> Data nilai tersimpan."; })
+        .catch(() => { statusEl.innerHTML = "❌ Gagal terhubung ke server."; });
+    }
+
+    function submitReflection() {
+      const text = document.getElementById("reflection-input").value.trim();
+      const fb = document.getElementById("reflection-feedback");
+      fb.classList.remove("hidden", "error");
+      if (text.length < 15) {
+        fb.classList.add("error");
+        fb.textContent = "Tuliskan refleksi yang lebih lengkap.";
+        return;
+      }
+      if (quizState.studentName && !CONFIG.GOOGLE_APPS_SCRIPT_URL.includes("GANTI_DENGAN")) {
+        fetch(CONFIG.GOOGLE_APPS_SCRIPT_URL, { method: "POST", mode: "no-cors", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ nama: quizState.studentName, kelas: quizState.studentClass, tanggal: new Date().toLocaleString("id-ID"), skor: quizState.score, hasil: getScoreCategory(quizState.score), refleksi: text }) });
+      }
+      fb.innerHTML = `<strong>Refleksi Tersimpan!</strong> Nilai tauhid dan akhlak telah terekam dengan baik.`;
+    }
+  </script>
+</body>
+</html>
